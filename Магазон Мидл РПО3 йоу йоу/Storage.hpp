@@ -1,7 +1,7 @@
 #ifndef _STORAGE_HPP_
 #define _STORAGE_HPP_
 
-#include "Service.hpp"
+#include "Accounts.hpp"
 
 extern size_t sizeSt;
 extern size_t* idArr;
@@ -24,5 +24,8 @@ void ChangePrice();
 
 void ChangeStorage();
 void AddNewProduct();
+void ChangeProductName();
+void DeleteProduct();
+void ChangeStorageLimits();
 
 #endif // !_STORAGE_HPP_
