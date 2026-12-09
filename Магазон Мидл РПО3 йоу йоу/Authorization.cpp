@@ -2,6 +2,7 @@
 
 void Start()
 {
+	srand(time(NULL));
 	while (true)
 	{
 		if (Login())

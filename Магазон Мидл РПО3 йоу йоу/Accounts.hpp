@@ -25,9 +25,12 @@ extern bool isSetCreated;
 extern std::unordered_set<wchar_t> loginSymbols;
 extern std::unordered_set<wchar_t> passSymbols;
 
-void ShowUser(int mode = 0);
+void ShowUsers(int mode = 0);
 void ChangeAccounts();
 void CreateNewAccount();
+void ChangePass();
+void ChangeStatus();
+void DeleteAccount();
 
 void CreateSet();
 bool CheckLogin(const std::wstring& login);
