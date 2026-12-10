@@ -5,7 +5,7 @@ size_t* idArrCheck = nullptr;
 std::wstring* nameArrCheck = nullptr;
 double* priceArrCheck = nullptr;
 double* totalPriceArrCheck = nullptr;
-
+size_t* countArrCheck = 0;
 double cashIncome = 0.0;
 double nonCashIncome = 0.0;
 double cashBox = rand() % 5000 + 10000;
@@ -33,8 +33,12 @@ void Selling()
 		}
 		else if (chooseId == L"exit" || chooseId == L"Exit")
 		{
-			PrintCheck(totalSum);
-			system("pause");
+			while (true)
+			{
+				system("cls");
+				PrintCheck(totalSum);
+
+			}
 		}
 		else if (IsNumber(chooseId))
 		{
@@ -117,4 +121,21 @@ void PrintCheck(const double& totalSum)
 	}
 
 	std::wcout << L"\n\n\tИтого к оплате: " << totalSum << L"\n\n";
+}
+
+void CheckArrDeleter()
+{
+	delete[]idArrCheck;
+	delete[]nameArrCheck;
+	delete[]priceArrCheck;
+	delete[]countArrCheck;
+	delete[]totalPriceArrCheck;
+
+	idArrCheck = nullptr;
+	nameArrCheck = nullptr;
+	priceArrCheck = nullptr;
+	countArrCheck = nullptr;
+	totalPriceArrCheck = nullptr;
+
+	checkSize = 0;
 }

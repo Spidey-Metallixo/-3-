@@ -42,7 +42,7 @@ int IsNotSame(const int& id, size_t* idArrCheck, size_t sizeArrCheck)
 {
 	for (size_t i = 0; i < sizeArrCheck; i++)
 	{
-		if (idArrCheck[i] == id)
+		if (idArrCheck[i] - 1 == id)
 		{
 			return i;
 		}
