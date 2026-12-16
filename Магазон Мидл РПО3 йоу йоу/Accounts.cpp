@@ -73,7 +73,7 @@ void ChangeAccounts()
 		std::wcout << L"2 - Показать всех сотрудников\n";
 		std::wcout << L"3 - Изменить пароль\n";
 		std::wcout << L"4 - Изменить уровни доступа\n";
-		std::wcout << L"5 - Редактировать премии и штрафы сотрудников\n";
+		std::wcout << L"5 - Редактировать штрафы сотрудников\n";
 		std::wcout << L"6 - Удалить аккаунт\n";
 		std::wcout << L"0 - Выход\n";
 		std::wcout << L"Ввод: ";
@@ -97,7 +97,7 @@ void ChangeAccounts()
 		}
 		else if (choose == L"5")
 		{
-
+			ChangeFine();
 		}
 		else if (choose == L"6")
 		{
@@ -551,26 +551,82 @@ void DeleteAccount()
 	}
 }
 
-void CreateSet()
+void ChangeFine()
 {
-	for (wchar_t i = L'0'; i <= L'9'; i++)
+	std::wstring chooseId, chooseFine;
+	int id = 0;
+	double fine = 0.0;
+
+	while (true)
 	{
-		loginSymbols.insert(i);
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << L"У вас недостаточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+
+		ShowUsers(1);
+
+		std::wcout << L"Введите ID пользователя или \"exit\" для выхода: ";
+		Getline(chooseId);
+
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Завершение операции выдачи штрафа\n\n";
+			Sleep(1500);
+			return;
+		}
+		else if (IsNumber(chooseId))
+		{
+			int id = std::stoi(chooseId) - 1;
+			if (id < 1 || id > userSize - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Введите сумму штрафа: ";
+				Getline(chooseFine);
+				if (IsNumber(chooseFine))
+				{
+					fine = std::stod(chooseFine);
+					if (fine < 0 || fine > 20000 - fineArr[id])
+					{
+						Err();
+					}
+					else
+					{
+						std::wcout << L"Штраф успешно выдан\n";
+						fineArr[id] += fine;
+						Sleep(1200);
+					}
+				}
+			}
+		}
 	}
-	for (wchar_t i = L'0'; i <= L'Z'; i++)
-	{
-		loginSymbols.insert(i);
-	}
-	for (wchar_t i = L'a'; i <= L'z'; i++)
-	{
-		loginSymbols.insert(i);
-	}
-	for (wchar_t i = L'!'; i <= L'~'; i++)
-	{
-		passSymbols.insert(i);
-	}
-	isSetCreated = true;
 }
+
+void CreateSet()
+	{
+		for (wchar_t i = L'0'; i <= L'9'; i++)
+		{
+			loginSymbols.insert(i);
+		}
+		for (wchar_t i = L'0'; i <= L'Z'; i++)
+		{
+			loginSymbols.insert(i);
+		}
+		for (wchar_t i = L'a'; i <= L'z'; i++)
+		{
+			loginSymbols.insert(i);
+		}
+		for (wchar_t i = L'!'; i <= L'~'; i++)
+		{
+			passSymbols.insert(i);
+		}
+		isSetCreated = true;
+	}
 
 bool CheckLogin(const std::wstring& login)
 {

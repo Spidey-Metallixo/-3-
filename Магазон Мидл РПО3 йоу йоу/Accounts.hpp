@@ -31,7 +31,7 @@ void CreateNewAccount();
 void ChangePass();
 void ChangeStatus();
 void DeleteAccount();
-
+void ChangeFine();
 void CreateSet();
 bool CheckLogin(const std::wstring& login);
 bool CheckPass(const std::wstring& pass);

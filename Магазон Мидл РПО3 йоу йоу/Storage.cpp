@@ -88,7 +88,6 @@ void ShowStorage(int mode)
 		}
 		std::wcout << L"\n\n";
 		std::wcout << L"Заполненность склада " << currentStorageSize << L" из " << maxStorageSize << L"\n\n";
-		system("pause");
 	}
 	else if (mode == 2)
 	{
@@ -675,6 +674,53 @@ void DeleteProduct()
 
 void ChangeStorageLimits()
 {
-	std::wcout << L"\n\nВ процессе разработки \n\n";
-	Sleep(1500);
+	std::wstring chooseSize, pass;
+	size_t size;
+
+	while (true)
+	{
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << L"У вас недостаточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+
+
+		system("cls");
+		std::wcout << L"Заполненность склада " << currentStorageSize << L" из " <<
+			maxStorageSize << L"\n\n";
+		std::wcout << L"Введите новое кол-во мест на складе или \"exit\" для выхода: ";
+		Getline(chooseSize);
+
+		if (chooseSize == L"exit" || chooseSize == L"Exit")
+		{
+			std::wcout << L"Завершение изменения размера склада\n\n";
+			Sleep(1500);
+			return;
+		}
+		else if (IsNumber(chooseSize))
+		{
+			size = std::stoull(chooseSize);
+			if (size < currentStorageSize || size > 10000)
+			{
+				std::wcout << L"Некорректные лимиты склада!\n";
+				std::wcout << L"Нельзя уменьшить сверх текущего кол-ва товаров и не больше "
+					<< 10000 << L"\n\n";
+				Sleep(1500);
+			}
+			else
+			{
+				std::wcout << L"Введите пароль для подтверждения: \n";
+				Getline(pass);
+				if (pass == passArr[0])
+				{
+					maxStorageSize = size;
+					std::wcout << L"Успешно\n";
+					Sleep(1100);
+					return;
+				}
+			}
+		}
+	}
 }
